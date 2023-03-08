@@ -32,6 +32,7 @@ The raw captures can be compressed and decompressed using flac. Usually this too
 **Decompress a file** \
 ```flac -d --force-raw-format --sign=unsigned --endian=little <file>```
 
-This should compress the captures roughly by 40% to 50%.
+This should compress the captures roughly by 60%.
 
-The decompressed output probably can be directly piped to the teletext tool. So compressed files could be deconvolved on the fly without an intermediate decompressed file.
+The decompressed output can be directly piped to the teletext tool. So compressed files can be deconvolved on the fly without an intermediate decompressed file. To do so the -c option has to be used in the flac command, as it pipes the output to stdout instead of a file. \
+```flac -c -d --force-raw-format --sign=unsigned --endian=little tape001_bbc1_2001-11-26.flac | teletext deconvolve```
