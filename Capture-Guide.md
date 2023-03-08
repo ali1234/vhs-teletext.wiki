@@ -19,3 +19,19 @@ teletext deconvolve /dev/vbi0 -r 0
 This will deconvolve the top line and is acceptable to tune the VCR as well. But be aware, that deconvolve might not be realtime and changing settings on the VCR might materialize with a lag of several seconds.
 
 Sometimes non teletext data is recognized as teletext. There is no solution to it yet, only a workaround. To omit lines from deconvolve, the raw VBI stream has to be edited in an editor like virtualdub2 and the miss-detected lines need to be overpainted with black.
+
+# Naming
+A proper naming is essential to identify what you've captured. The basic info should contain the name of the channel and the airdate. Also it is convenient to have a tape numbering. So the following layout could be handy ```tape<number>_channelname_date``` \
+An example capture then could look like this ```tape001_bbc1_2001-11-26.vbi```. The date is in ISO 8601 notation, as this can be read by most systems. One of them is the https://archive.teletextarchaeologist.org/ page. Where bulk uploads use the channel name and a date in the filename to automatically name the uploads.
+
+# Compression
+The raw captures can be compressed and decompressed using flac. Usually this tool is used to compress to lossless audio. As our capture is basically also a digitized AC waveform, like audio, the tool works the same way.
+
+**Compress a file** \
+```flac --best --sample-rate=48000 --sign=unsigned --channels=1 --endian=little --bps=8 --blocksize=65535 --lax -f <file>``` \
+**Decompress a file** \
+```flac -d --force-raw-format --sign=unsigned --endian=little <file>```
+
+This should compress the captures roughly by 40% to 50%.
+
+The decompressed output probably can be directly piped to the teletext tool. So compressed files could be deconvolved on the fly without an intermediate decompressed file.
