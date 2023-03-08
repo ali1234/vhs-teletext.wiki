@@ -21,8 +21,24 @@ This will deconvolve the top line and is acceptable to tune the VCR as well. But
 Sometimes non teletext data is recognized as teletext. There is no solution to it yet, only a workaround. To omit lines from deconvolve, the raw VBI stream has to be edited in an editor like virtualdub2 and the miss-detected lines need to be overpainted with black.
 
 # Naming
+**Standard naming** \
 A proper naming is essential to identify what you've captured. The basic info should contain the name of the channel and the airdate. Also it is convenient to have a tape numbering. So the following layout could be handy ```tape<number>_channelname_date``` \
-An example capture then could look like this ```tape001_bbc1_2001-11-26.vbi```. The date is in ISO 8601 notation, as this can be read by most systems. One of them is the https://archive.teletextarchaeologist.org/ page. Where bulk uploads use the channel name and a date in the filename to automatically name the uploads.
+An example capture then could look like this ```tape001_bbc1_2001-11-26.vbi```. The date is in ISO 8601 notation, as this can be read by most systems. One of them is the https://archive.teletextarchaeologist.org/ page where bulk uploads use the channel name and a date in the filename to automatically name and date the uploads.
+
+**Adding technical specs** \
+An extended form could include the tapespeed and the VCR model used. ```tape001_bbc1_2001-11-26_lp_hd630.vbi``` \
+In this case the tape was recorded in longplay and playback for capture was done with a Panasonic NV-HD630. \
+For the PAL variant of VHS the speeds of SP (Standard Play), LP (Long Play) and EP or SLP (Enhanced / Super Long Play) exist.
+
+Another option would be to include the VCR system as well, cause there existed other system like Betamax, Video2000, VCR, S-VHS etc.
+
+**Geographic information** \
+To make the list complete also specific information about the recorded channel could be added. An example would be from which region of a national station the teletext is, as there can be different teletext content on the same program in different regions.
+
+On some public broadcasters in Germany there was a special page showing the transmitter or region the signal was broadcasted from. This counted mostly for terrestrial broadcast. It could have been on page 195, 198 or 199.
+
+**Anomalies** \
+Public broadcasters in Germany aired identical teletext on both national and all the regional channels throughout most of the 1980s. In the late 1980s the regional channels started to broadcast their own teletext information. So archival wise everything till the late 1980s could be labeled under the first national television ARD.
 
 # Compression
 The raw captures can be compressed and decompressed using flac. Usually this tool is used to compress to lossless audio. As our capture is basically also a digitized AC waveform, like audio, the tool works the same way.
