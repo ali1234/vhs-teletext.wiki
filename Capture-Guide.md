@@ -1,50 +1,112 @@
+# Capture Guide 
+
+
+This guide goes over the capture and handling of Teletext data. 
+
+
 # Preparation
 
+
+There are 2 ways to go about capturing VBI data,
+
+Capture the whole signal from a VCRs test points and software decode it. (this changes VCR requirements to anything with good working heads)
+
+or
+
+Capture a portion of it alone via conventional signals e.g composite/s-video.
+
+
+## VHS-Decode Method (RF Capture + Software Decoding)
+
+
+[vhs-decode](https://github.com/oyvindln/vhs-decode#readme) / [ld-decode](https://github.com/happycube/ld-decode/wiki) / [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
+
+RF Capture --> Software Decoding --> TBC Files --> Extract VBI Data From TBC 
+
+<img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/VBI/Teletext-Test-Card-F-1994-Full-Frame.png"  width="800" height="">
+
+*BBC Testcard F 1994 VHS sample*
+
+## Decode Teltext form decoded TBC files 
+
+
+Decode "Deconvolve" Teltext Data With 
+
+    teletext deconvolve -c ddd-tbc INPUT.tbc
+
+View Teltext Data With
+
+    teletext vbiview -c ddd-tbc INPUT.tbc
+
+
+## v4l2 Tools Method
+
+
 To be able to check the settings of the capture-card install the v4l2 tools
+
 ```
 sudo apt install qv4l2
 ```
+
 Then open that tool and select input, colormode and resolution and hit play. This will set the parameters and open a tv window and displays video. In most cases it is a good idea to stop the playback again, as it can interfere with the teletext capture.
 
-Before capturing any teletext data from /dev/vbi0 it is a good idea to tune to best decodeable teletext. You can use vbiview to do this. Vbiview can directly read from the device which usually is the capture device.
+Before capturing any teletext data from /dev/vbi0 it is a good idea to tune to best decodable teletext. You can use vbiview to do this. Vbiview can directly read from the device which usually is the capture device.
+
 ```
 teletext vbiview /dev/vbi0
 ```
+
 Then check the displayed lines. Green lines are the ones recognized as teletext. By clicking on them they are live deconvolved to stdout aka the terminal window. Tune your VCR for the best decode you can get. So the better you tune your VCR, the better a line is readable. This can take a while. Also it can be, that it differs from tape to tape. Especially longplay recordings are tricky and it can be a hit or miss to be able to deconvolve them.
 
 Alternatively use
+
 ```
 teletext deconvolve /dev/vbi0 -r 0
 ```
+
 This will deconvolve the top line and is acceptable to tune the VCR as well. But be aware, that deconvolve might not be realtime and changing settings on the VCR might materialize with a lag of several seconds.
 
 Sometimes non teletext data is recognized as teletext. There is no solution to it yet, only a workaround. To omit lines from deconvolve, the raw VBI stream has to be edited in an editor like virtualdub2 and the miss-detected lines need to be overpainted with black.
 
+
 # Naming
+
+
 **Standard naming** \
 A proper naming is essential to identify what you've captured. The basic info should contain the name of the channel and the airdate. Also it is convenient to have a tape numbering. So the following layout could be handy ```tape<number>_channelname_date``` \
-An example capture then could look like this ```tape001_bbc1_2001-11-26.vbi```. The date is in ISO 8601 notation, as this can be read by most systems. One of them is the https://archive.teletextarchaeologist.org/ page where bulk uploads use the channel name and a date in the filename to automatically name and date the uploads.
+An example capture then could look like this ```tape001_bbc1_2001-11-26.vbi```. The date is in ISO 8601 notation, as this can be read by most systems. One of them is the [Teletext Archaeologist](https://archive.teletextarchaeologist.org/) page where bulk uploads use the channel name and a date in the filename to automatically name and date the uploads.
+
+------
 
 **Adding technical specs** \
 An extended form could include the tapespeed and the VCR model used. ```tape001_bbc1_2001-11-26_lp_hd630.vbi``` \
 In this case the tape was recorded in longplay and playback for capture was done with a Panasonic NV-HD630. \
 For the PAL variant of VHS the speeds of SP (Standard Play), LP (Long Play) and EP or SLP (Enhanced / Super Long Play) exist.
 
-Another option would be to include the VCR system as well, cause there existed other system like Betamax, Video2000, VCR, S-VHS etc.
+Another option would be to include the VCR system as well, cause there existed other systems like Betamax, Video2000, VCR, S-VHS etc.
+
+------
 
 **Geographic information** \
 To make the list complete also specific information about the recorded channel could be added. An example would be from which region of a national station the teletext is, as there can be different teletext content on the same program in different regions.
 
 On some public broadcasters in Germany there was a special page showing the transmitter or region the signal was broadcasted from. This counted mostly for terrestrial broadcast. It could have been on page 195, 198 or 199.
 
+------
+
 **Anomalies** \
-Public broadcasters in Germany aired identical teletext on both national and all the regional channels throughout most of the 1980s. In the late 1980s the regional channels started to broadcast their own teletext information. So archival wise everything till the late 1980s could be labeled under the first national television ARD.
+Public broadcasters in Germany aired identical teletext on both national and all the regional channels throughout most of the 1980s. In the late 1980s the regional channels started to broadcast their own teletext information. So archival wise everything till the late 1980s could be labelled under the first national television ARD.
+
 
 # Compression
-The raw captures can be compressed and decompressed using flac. Usually this tool is used to compress to lossless audio. As our capture is basically also a digitized AC waveform, like audio, the tool works the same way.
+
+
+The raw captures can be compressed and decompressed using flac. Usually, this tool is used to compress to lossless audio. As our capture is basically also a digitized AC waveform, like audio, the tool works the same way.
 
 **Compress a file** \
 ```flac --best --sample-rate=48000 --sign=unsigned --channels=1 --endian=little --bps=8 --blocksize=65535 --lax -f <file>``` \
+
+
 **Decompress a file** \
 ```flac -d --force-raw-format --sign=unsigned --endian=little <file>```
 
