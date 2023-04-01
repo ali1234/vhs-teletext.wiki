@@ -22,6 +22,6 @@
 
 - [HTML Archive 1](https://al.zerostem.io/~al/teletext/)
 
-- [HTML Archive 2](http://archive.teletextart.co.uk/)
+- [HTML Archive 2 - Teletext Archaeologist](http://archive.teletextarchaeologist.org)
 
-- [Archive Teletext Art](http://archive.teletextart.co.uk/)
+- [Teletext Art Archive](http://archive.teletextart.co.uk/)
