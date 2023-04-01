@@ -21,7 +21,7 @@ Capture a portion of it alone via conventional signals e.g composite/s-video.
 
 [vhs-decode](https://github.com/oyvindln/vhs-decode#readme) / [ld-decode](https://github.com/happycube/ld-decode/wiki) / [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
 
-RF Capture --> Software Decoding --> TBC Files --> Extract VBI Data From TBC 
+<img src="https://user-images.githubusercontent.com/56382624/229307638-8fe869f4-b3ab-45ca-b8bd-a081c89c8970.png" width="800" height=""> 
 
 <img src="https://github.com/oyvindln/vhs-decode/wiki/assets/images/VBI/Teletext-Test-Card-F-1994-Full-Frame.png"  width="800" height="">
 
@@ -50,7 +50,7 @@ sudo apt install qv4l2
 
 Then open that tool and select input, colormode and resolution and hit play. This will set the parameters and open a tv window and displays video. In most cases it is a good idea to stop the playback again, as it can interfere with the teletext capture.
 
-Before capturing any teletext data from /dev/vbi0 it is a good idea to tune to best decodable teletext. You can use vbiview to do this. Vbiview can directly read from the device which usually is the capture device.
+Before capturing any teletext data from `/dev/vbi0` it is a good idea to tune to best decodable teletext. You can use vbiview to do this. Vbiview can directly read from the device which usually is the capture device.
 
 ```
 teletext vbiview /dev/vbi0
