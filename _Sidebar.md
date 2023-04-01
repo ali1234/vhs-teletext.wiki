@@ -26,4 +26,4 @@
 
 ## Community
 
-[Teletext Discord Server](https://discord.gg/dB4YFeSt)
+- [Teletext Discord Server](https://discord.gg/dB4YFeSt)
