@@ -66,7 +66,7 @@ Finally, open a terminal with the required font:
 
 Run each command with `--help` for a complete list of options.
 
-<img src="assets/images/Diagrams/Teletext-Decode-Workflow.png"  width="800" height="">
+<img src="https://user-images.githubusercontent.com/56382624/229307903-7fe3f190-36f9-4fdc-ab50-49496b616fe4.png"  width="800" height="">
 
 Then Indexing and breaking it down into pages.
 
