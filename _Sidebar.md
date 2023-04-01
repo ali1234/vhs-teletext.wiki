@@ -1,6 +1,6 @@
 ## Intallation & Usage 
 
-- [Readme](https://github.com/ali1234/vhs-teletext#readme)
+- [User-Guide](User-Guide)
 
 ## Method
 
@@ -21,7 +21,9 @@
 ## Results 
 
 - [HTML Archive 1](https://al.zerostem.io/~al/teletext/)
-
 - [HTML Archive 2 - Teletext Archaeologist](http://archive.teletextarchaeologist.org)
-
 - [Teletext Art Archive](http://archive.teletextart.co.uk/)
+
+## Community
+
+[Teletext Discord Server](https://discord.gg/dB4YFeSt)
