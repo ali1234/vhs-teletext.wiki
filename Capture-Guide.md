@@ -97,10 +97,44 @@ On some public broadcasters in Germany there was a special page showing the tran
 **Anomalies** \
 Public broadcasters in Germany aired identical teletext on both national and all the regional channels throughout most of the 1980s. In the late 1980s the regional channels started to broadcast their own teletext information. So archival wise everything till the late 1980s could be labelled under the first national television ARD.
 
+# Editing
+Sometimes it is necessary to edit the captured VBI files itself. To load them into an editor like virtualdub2, the following format definitions have to be set
+
+When captured using..\
+BT8x8 card
+* Frame rate 25
+* Width 2048 pixels
+* Height 16 pixels
+* Input Format Grayscale, 8-bit
+
+CX88 card
+* Frame rate 25
+* Width 2048 pixels
+* Height 18 pixels
+* Input Format Grayscale, 8-bit
+
+TBC File
+* Frame rate 25
+* Width 1135 pixels
+* Height 626 pixels
+* Input Format Grayscale, 16-bit
+
+VBI'ed TBC File
+* Frame rate 25
+* Width 1135 pixels
+* Height 16 pixels
+* Input Format Grayscale, 16-bit
+
+SAA7131 card
+* Frame rate 25
+* Width 1440 pixels
+* Height 16 pixels
+* Input Format Grayscale, 8-bit
+
+**Be aware, that editors might handle resolutions not divide-able by 2 incorrectly.** \
+This is the case for virtualdub2
 
 # Compression
-
-
 The raw captures can be compressed and decompressed using flac. Usually, this tool is used to compress to lossless audio. As our capture is basically also a digitized AC waveform, like audio, the tool works the same way.
 
 **Compress a file** \
