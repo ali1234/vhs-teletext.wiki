@@ -151,6 +151,8 @@ You can see collections of pages recovered with this software at:
 
 - [HTML Archive 1](https://al.zerostem.io/~al/teletext/)
 
-- [HTML Archive 2 - Teletext Archaeologist](http://archive.teletextarchaeologist.org)
+- [HTML Archive 2 - Teletext Archive (Successor of Teletext Archaeologist)](https://www.teletextarchive.com)
+
+- [HTML Archive 3 - Teletext Archaeologist](http://archive.teletextarchaeologist.org)
 
 - [Teletext Art Archive](http://archive.teletextart.co.uk/)
