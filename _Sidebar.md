@@ -18,10 +18,15 @@
 - [Naming](Capture-Guide#naming)
 - [Dating](Dating-Captures)
 
+## Troubleshooting
+- [Garbled deconvolve](Troubleshootin#garbled-deconvolve)
+- [Detuned capturecard](Troubleshootin#detuned-capturecard)
+
 ## Results 
 
 - [HTML Archive 1](https://al.zerostem.io/~al/teletext/)
-- [HTML Archive 2 - Teletext Archaeologist](http://archive.teletextarchaeologist.org)
+- [HTML Archive 2 - Teletext Archive (Successor of Teletext Archaeologist)](https://www.teletextarchive.com)
+- [HTML Archive 3 - Teletext Archaeologist](http://archive.teletextarchaeologist.org)
 - [Teletext Art Archive](http://archive.teletextart.co.uk/)
 
 ## Community
