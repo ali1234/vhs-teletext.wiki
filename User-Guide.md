@@ -100,6 +100,16 @@ Deconvolve a conventional VBI area only capture:
 Deconvolve a full-frame TBC file:
 
     teletext deconvolve -c ddd-tbc INPUT.tbc
+### Status elements
+While deconvolving some status elements are shown
+
+    959392L [13:49, 1156.75L/s, R:44%, M:|▅▁▁  ██|]
+
+* **959392L** The amount of VBI lines already processed
+* **13:49** The time in minutes and seconds since the deconvolve started
+* **1156.75L/s** The amount of VBI lines processed within a second. The more the faster the deconvolve is finished. It seems to include non-teletext lines as well, as with fever lines used for teletext the amount increases.
+* **R:44%** Amount of VBI lines rejected. This counts for lines in the VBI, that are not detected as teletext. The less lines are used for teletext the higher the amount is.
+* **M:|▅▁▁  ██|** I have no idea. Needs to be documented.
 
 ## Reading
 
