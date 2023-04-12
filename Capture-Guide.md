@@ -133,6 +133,7 @@ SAA7131 card
 * Height 16 pixels
 * Input Format Grayscale, 8-bit
 
+Export is done as raw video \
 **Be aware, that editors might handle resolutions not divide-able by 2 incorrectly.**
 
 # Compression
