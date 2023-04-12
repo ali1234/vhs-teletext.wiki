@@ -19,8 +19,8 @@
 - [Dating](Dating-Captures)
 
 ## Troubleshooting
-- [Garbled deconvolve](Troubleshootin#garbled-deconvolve)
-- [Detuned capturecard](Troubleshootin#detuned-capturecard)
+- [Garbled deconvolve](Troubleshooting#garbled-deconvolve)
+- [Detuned capturecard](Troubleshooting#detuned-capturecard)
 
 ## Results 
 
