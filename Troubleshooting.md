@@ -4,4 +4,5 @@ If deconvolve or vbiview gives you only garbled output, with sometimes one or tw
 # Detuned capturecard
 It happens, that the capture-card starts to forget brightness and contrast settings and starts to drift towards ultra bright. This can be avoided by starting and stopping playback approx. every 10 minutes in the v4l2 tools while recording teletext. To test that behavior let vbiview run for 20 to 30 minutes and check if the vbi lines get more and more bright and become unreadable. If so, hit the play button in v4l2 while vbiview is open. It should jump back to the correct brightness levels and teletext is recognized again.
 
-Maybe there are also automatic ways to reset the card values while capturing.
+This might be an automatic way to reset the card values while capturing.\
+`while true ; do ffmpeg -y -f video4linux2 -i /dev/video0 -t 0:10 -f null - ; sleep 10m ; done loop`
