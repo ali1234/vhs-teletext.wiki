@@ -5,7 +5,12 @@ well as tools for processing teletext packet streams.
 
 The software has been tested with bt8x8, CX Cards & the DomesDayDuplciator capture hardware (VHS-Decode), but should work with any VBI capture hardware with nearly any appropriate configuration.
 
-# Installation 
+# Installation [Ubuntu](https://ubuntu.com/download/desktop) & [Debian](https://www.debian.org/) Based Linux Distros
+
+Download & Install Dependencys 
+
+Python 3 - `sudo apt install python3` & pip - `sudo apt install python3-pip`
+
 
 Download the repository via clone 
 
@@ -13,22 +18,32 @@ Download the repository via clone
 
 Or via the green code box, local, download zip.
 
+    pip3 install -e .[spellcheck,viewer]
+
 The decoder can use Nvidia Cuda or OpenCL acceleration to decode the data.
 
 ## Nvidia Cuda
 
 In order to use CUDA accelarated decoding you need to use the Nvidia proprietary driver.
 
-Enter into the directory
+Open a terminal
 
-    cd vhs-teletext
+Update Packages with `sudo apt update`
 
-To install with optional dependencies run:
+Install the Nvidia Driver with `sudo apt install nvidia-driver-525`
+
+Install the Nvidia Utilitys `sudo apt install nvidia-utils-525`
+
+Install CUDA Toolkit `sudo apt install nvidia-cuda-toolkit nvidia-cuda-toolkit-gcc`
+
+Enter into vhs-decode teletext with `cd vhs-teletext`
+
+Now run this command sudo 
 
     pip3 install -e .[CUDA,spellcheck,viewer]
 
-If `Cuda` or `pyenchant` are not available for your platform simply omit them
-from the install command.
+
+Now run a deconvolve, you should see a performance increase and no errors about incompatible CUDA hardware
 
 ## OpenCL
 
@@ -43,10 +58,12 @@ Using OpenCL Decoding
 
 When running the deconvolve command use `-O` option.
 
-## Software Setup
 
-In order for the output to be rendered correctly you need to use a specific
-font and terminal:
+## TV Fonts Installaion
+
+
+In order for the teletext output to be rendered correctly in a terminal you need to use a specific
+font on said window:
 
     sudo apt-get install tv-fonts rxvt-unicode
 
@@ -56,13 +73,15 @@ Then enable bitmap fonts in your X server:
     sudo rm 70-no-bitmaps.conf
     sudo ln -s ../conf.avail/70-yes-bitmaps.conf .
 
-After doing this you may need to reboot.
+After doing this you will need to reboot.
 
-Finally, open a terminal with the required font:
+Finally, open a new terminal with the required font:
 
     urxvt -fg white -bg black -fn teletext -fb teletext -geometry 41x25 +sb &
 
-## Usage
+
+## Software Usage
+
 
 Run each command with `--help` for a complete list of options.
 
@@ -70,28 +89,44 @@ Run each command with `--help` for a complete list of options.
 
 Then Indexing and breaking it down into pages.
 
-`.vbi` - VBI area data
+`.tbc` - Time Base Corrected (Decoded video frames from vhs-decode/ld-decode/cvbs-decode)
+
+`.vbi` - VBI Area Data
 
 `.t42` - Decoded Teletext Packets
 
-`.tbc` - Time Base Corrected (Decoded video output from vhs-decode/ld-decode/cvbs-decode)
 
 
 ## Capture
+
 
 Capture VBI via `BT8x8`, `SAA7131`, `CX88` Based Chips :
 
     teletext record -d /dev/vbi0 > capture.vbi
 
-Or 
+---------
 
-Capture full RF data [CXADC](https://github.com/happycube/cxadc-linux3#readme) & [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator)
+Capture full video signal RF data via [CXADC](https://github.com/happycube/cxadc-linux3#readme) or [DomesDayDuplicator (DdD)](https://github.com/harrypm/DomesdayDuplicator) 
 
-&
+Connect video input & adjust gain level with
 
-Decode RF or FM RF data to the [TBC format](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide#tbc---time-base-corrected-file-format) with [vhs-decode](https://github.com/oyvindln/vhs-decode#readme) / [ld-decode](https://github.com/happycube/ld-decode/wiki) / [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode)
+    ./leveladj
 
-## Deconvolving
+Capture via CXADC with 
+
+    timeout 10s cat /dev/cxadc0 |pv > CX_Card_28msps_8-bit.u8
+
+`timeout 10s` defines the capture duration of 10 seconds, this can be defined in `h`ours `m`inutes or `s`econds if a timeout duration is not set it will capture until storage space runs out or stoped manually with <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+Decode Capture with [vhs-decode](https://github.com/oyvindln/vhs-decode#readme) / [ld-decode](https://github.com/happycube/ld-decode/wiki) / [cvbs-decode](https://github.com/oyvindln/vhs-decode/wiki/CVBS-Composite-Decode) etc
+
+    ./vhs-decode --debug --chroma_trap --pal --threads 8 --cxadc input_capture.u8 output_decode_name 
+
+All decodes are in the [TBC format](https://github.com/oyvindln/vhs-decode/wiki/Acronyms-Guide#tbc---time-base-corrected-file-format) with the full 4fsc signal frame for vhs this is just the `tape_decode_name.tbc` which only has the Y or Lumance data no chorma information.
+
+
+## [Deconvolving](https://en.wikipedia.org/wiki/Deconvolution)
+
 
 Deconvolve a conventional VBI area only capture:
 
@@ -99,8 +134,12 @@ Deconvolve a conventional VBI area only capture:
 
 Deconvolve a full-frame TBC file:
 
-    teletext deconvolve -c ddd-tbc INPUT.tbc
+    teletext deconvolve -c ddd-tbc INPUT_tape_decode_name.tbc
+
+
 ### Status elements
+
+
 While deconvolving some status elements are shown
 
     959392L [13:49, 1156.75L/s, R:44%, M:|▅▁▁  ██|]
@@ -111,11 +150,13 @@ While deconvolving some status elements are shown
 * **R:44%** Amount of VBI lines rejected. This counts for lines in the VBI, that are not detected as teletext. The less lines are used for teletext the higher the amount is.
 * **M:|▅▁▁  ██|** I have no idea. Needs to be documented.
 
+
 ## Reading
+
 
 View teletext data inside a TBC with:
 
-    teletext vbiview -c ddd-tbc INPUT.tbc
+    teletext vbiview -c ddd-tbc INPUT_tape_decode_name.tbc
 
 Examine the headers to find services on the tape:
 
@@ -133,7 +174,9 @@ Squash duplicate subpages, which reduces errors:
 
     teletext squash stream.t42 > output.t42
 
+
 ## Exporting
+
 
 Generate HTML pages from a stream:
 
@@ -145,7 +188,9 @@ Interactively view the pages in a t42 stream:
 
 In the interactive viewer you can type page numbers, or '.' for hold.
 
+
 # History 
+
 
 This is the second rewrite of the original software. The old versions are
 still available in the `v1` and `v2` branches of this repo, or from the
