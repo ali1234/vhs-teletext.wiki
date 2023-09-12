@@ -34,12 +34,22 @@ Decode "Deconvolve" Teltext Data With
 
     teletext deconvolve -c ddd-tbc INPUT.tbc
 
-View Teltext Data With
+View Teletext Data With
 
     teletext vbiview -c ddd-tbc INPUT.tbc
 
 
-## v4l2 Tools Method
+## Conventional Method
+Using a BT8x8 capture card, or similar, the capture is done by the following command
+```
+teletext record > capturefile.vbi
+```
+Alternatively it is possible to use the following command if the v4l2 tools are installed
+```
+v4l2-ctl -d /dev/vbi0 --stream-mmap --stream-to=capturefile.vbi
+```
+
+## v4l2 Tools - For setup and fine-tuning
 
 
 To be able to check the settings of the capture-card install the v4l2 tools
@@ -48,7 +58,7 @@ To be able to check the settings of the capture-card install the v4l2 tools
 sudo apt install qv4l2
 ```
 
-Then open that tool and select input, colormode and resolution and hit play. This will set the parameters and open a tv window and displays video. In most cases it is a good idea to stop the playback again, as it can interfere with the teletext capture.
+Then open that tool and select input, colour-mode and resolution and hit play. This will set the parameters and open a TV window and displays video. In most cases it is a good idea to stop the playback again, as it can interfere with the teletext capture.
 
 Before capturing any teletext data from `/dev/vbi0` it is a good idea to tune to best decodable teletext. You can use vbiview to do this. Vbiview can directly read from the device which usually is the capture device.
 
