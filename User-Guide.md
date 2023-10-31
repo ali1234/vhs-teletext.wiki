@@ -20,6 +20,10 @@ Or via the green code box, local, download zip.
 
     pip3 install -e .[spellcheck,viewer]
 
+For latest versions of Ubuntu like 23.04 the installation is done using
+
+    pipx install -e .[spellcheck,viewer]
+
 The decoder can use Nvidia Cuda or OpenCL acceleration to decode the data.
 
 ## Nvidia Cuda
@@ -42,6 +46,11 @@ Now run this command sudo
 
     pip3 install -e .[CUDA,spellcheck,viewer]
 
+For latest versions of Ubuntu like 23.04 the installation is done using
+
+    pipx install -e .[CUDA,spellcheck,viewer]
+
+Without using any sudo.
 
 Now run a deconvolve, you should see a performance increase and no errors about incompatible CUDA hardware
 
