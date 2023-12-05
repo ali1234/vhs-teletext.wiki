@@ -34,3 +34,5 @@ A good idea is to train vhs-teletext on the VCRs you use. This way best deconvol
 - Panasonic NV-FS200
 
 - Panasonic NV-FS88
+
+- Samsung SVR-30D/40D/80D - good for MESECAM capture as it suppresses SECAM color carrier during VBI
