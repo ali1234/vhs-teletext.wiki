@@ -2,8 +2,14 @@
 
 1. Record the training signal to a tape:
 
+In order to do so vhs-teletext and raspi-teletext need to be installed. vhs-teletext feeds generative data to raspi teletext.
+This was tested on Raspbian 10 (buster), Kernel 5.10.63-v7+ (32bit)
+
 ```
-teletext training | raspi-teletext -
+teletext training generate | <folder of raspi-teletext>/teletext -
+
+# Example how it could look
+teletext training generate | /home/marten/github/raspi-teletext/teletext -
 ```
 
 2. Record it back to `training.vbi`.
