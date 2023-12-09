@@ -19,13 +19,18 @@ teletext training generate | /home/marten/github/raspi-teletext/teletext -
 ```
 #!/bin/sh
 SPLITS=$(mktemp -d -p .)
+# for uncompressed vbi input use
 teletext training split $SPLITS training.vbi
+# for flac compressed input use
+flac -c -d --force-raw-format --sign=unsigned --endian=little training.flac | teletext training split $SPLITS
+
 teletext training squash $SPLITS training.dat
 teletext training build -m full -b 4 20 training.dat full.dat
 teletext training build -m parity -b 6 20 training.dat parity.dat
 teletext training build -m hamming -b 1 20 training.dat hamming.dat
 cp full.dat parity.dat hamming.dat ~/Source/vhs-teletext/teletext/vbi/data/
 echo $SPLITS
+
 ```
 
 ## Theory
