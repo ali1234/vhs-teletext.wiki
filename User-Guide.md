@@ -157,7 +157,7 @@ While deconvolving some status elements are shown
 * **13:49** The time in minutes and seconds since the deconvolve started
 * **1156.75L/s** The amount of VBI lines processed within a second. The more the faster the deconvolve is finished. It seems to include non-teletext lines as well, as with fever lines used for teletext the amount increases.
 * **R:44%** Amount of VBI lines rejected. This counts for lines in the VBI, that are not detected as teletext. The less lines are used for teletext the higher the amount is.
-* **M:|▅▁▁  ██|** I have no idea. Needs to be documented.
+* **M:|▅▁▁  ██|** Each block represents a magazine
 
 
 ## Reading
@@ -170,6 +170,11 @@ View teletext data inside a TBC with:
 Examine the headers to find services on the tape:
 
     teletext filter -r 0 stream.t42
+
+Squashed approach to examine the headers to find services on the tape:  
+Helpfull if the captures are very long and contain a lot of data
+
+    teletext scan stream.t42
 
 Split capture into services:
 
