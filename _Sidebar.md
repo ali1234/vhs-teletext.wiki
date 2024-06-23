@@ -1,6 +1,7 @@
 ## Intallation & Usage 
 
-- [User-Guide](User-Guide)
+- [User Guide](User-Guide)
+- [Terminal Set Up](Terminal-Set-Up)
 
 ## Method
 
