@@ -1,4 +1,4 @@
-## Intallation & Usage 
+## Installation & Usage 
 
 - [User Guide](User-Guide)
 - [Terminal Set Up](Terminal-Set-Up)
