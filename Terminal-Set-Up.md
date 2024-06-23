@@ -12,7 +12,7 @@ A ttf teletext font can be found in this repository in the `misc` folder. Normal
 
 To install the PCF font:
 
-    sudo apt-get install tv-fonts rxvt-unicode
+    sudo apt-get install tv-fonts
 
 Then enable bitmap fonts in your X server:
 
