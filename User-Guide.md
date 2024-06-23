@@ -68,26 +68,11 @@ Using OpenCL Decoding
 When running the deconvolve command use `-O` option.
 
 
-## TV Fonts Installaion
+## Terminal Set Up
 
 
 In order for the teletext output to be rendered correctly in a terminal you need to use a specific
-font on said window:
-
-    sudo apt-get install tv-fonts rxvt-unicode
-
-Then enable bitmap fonts in your X server:
-
-    cd /etc/fonts/conf.d
-    sudo rm 70-no-bitmaps.conf
-    sudo ln -s ../conf.avail/70-yes-bitmaps.conf .
-
-After doing this you will need to reboot.
-
-Finally, open a new terminal with the required font:
-
-    urxvt -fg white -bg black -fn teletext -fb teletext -geometry 41x25 +sb &
-
+font on said window. See [Terminal Set Up](Terminal-Set-Up).
 
 ## Software Usage
 
