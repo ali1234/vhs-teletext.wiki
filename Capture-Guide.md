@@ -27,7 +27,7 @@ Capture a portion of it alone via conventional signals e.g composite/s-video.
 
 *BBC Testcard F 1994 VHS sample*
 
-## Decode Teltext form decoded TBC files 
+## Decode Teletext form decoded TBC files 
 
 
 Decode "Deconvolve" Teltext Data With 
