@@ -108,6 +108,36 @@ On some public broadcasters in Germany there was a special page showing the tran
 Public broadcasters in Germany aired identical teletext on both national and all the regional channels throughout most of the 1980s. In the late 1980s the regional channels started to broadcast their own teletext information. So archival wise everything till the late 1980s could be labelled under the first national television ARD.
 
 # Editing
+## On the fly editing
+FFMpeg is capable of on-the-fly editing of captured files. This especially comes in handy if certain lines in the capture disturb the deconvolve process. The ffmpeg output can directly be fed into vbiview or the deconvolve process
+
+### Blanking lines out
+In most use-cases certain lines have to be blanked out which are falsely detected as teletext, like test signals. For this the drawbox filter is used.
+
+The following example blanks out lines in a VBI file, captured with a bt8x8 capture card, and sends the output to vbiview
+```
+ffmpeg -f rawvideo -s:v 2048x32 -pix_fmt gray -r 25 -i input.vbi -vf drawbox=0:0:2048:4,drawbox=0:9:2048:4,drawbox=0:15:2048:4,drawbox=0:25:2048:4,drawbox=0:31:2048:1 -c:v rawvideo -f rawvideo -pix_fmt gray - | teletext vbiview
+```
+drawbox=x:y:w:h
+* x gives position in the horizontal and usually should stay at 0.
+* y is the line position an can go from 0 to 31, as there are 32 lines of vbi here
+* w is the width and depends on the capture setup, for bt8x8 it's 2048
+* h is height and corresponds to how many lines to draw over, starting from y position. So several lines can be drawn over at once
+
+The same modificatons can directly be fed to a deconvolve process
+```
+ffmpeg -f rawvideo -s:v 2048x32 -pix_fmt gray -r 25 -i input.vbi -vf drawbox=0:0:2048:4,drawbox=0:31:2048:1 -c:v rawvideo -f rawvideo -pix_fmt gray - | teletext deconvolve
+```
+
+The same can be done with domesday86 captures, but the values differ a bit
+```
+ffmpeg -f rawvideo -s:v 2270x626 -pix_fmt gray -r 25 -i domesday.tbc -vf drawbox=0:21:2270:1,drawbox=0:327:2270:1 -c:v rawvideo -f rawvideo -pix_fmt gray - | teletext vbiview -c ddd-tbc
+```
+Here the width has to be 2270 in order for the correct dimensions. Also the line numbering is different as the fields contain the whole picture and TBC files contain even 626 lines.
+So y for the first field of teletext ranges from line 06 - 21 and for the second field from line 319 - 334. The example takes that into account.
+
+
+## Non-linear editing
 Sometimes it is necessary to edit the captured VBI files itself. To load them into an editor like virtualdub2, the following format definitions have to be set
 
 When captured using..\
