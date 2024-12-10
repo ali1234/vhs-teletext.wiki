@@ -22,6 +22,7 @@
 ## Troubleshooting
 - [Garbled deconvolve](Troubleshooting#garbled-deconvolve)
 - [Detuned capturecard](Troubleshooting#detuned-capturecard)
+- [Vbiviewer issues](Troubleshooting#vbiviewer-does-not-start)
 
 ## Results 
 
