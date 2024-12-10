@@ -6,3 +6,8 @@ It happens, that the capture-card starts to forget brightness and contrast setti
 
 This might be an automatic way to reset the card values while capturing.\
 `while true ; do ffmpeg -y -f video4linux2 -i /dev/video0 -t 0:10 -f null - ; sleep 10m ; done loop`
+
+# Vbiviewer does not start
+## It errors with: Attempt to call an undefined function glutInit
+This error shows up if the **freeglut3-dev** package is not installed. You have to install it first in order to make vbiviewer work.\
+```sudo apt install freeglut3-dev```
