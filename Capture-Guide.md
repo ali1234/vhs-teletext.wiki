@@ -128,6 +128,10 @@ The same modificatons can directly be fed to a deconvolve process
 ```
 ffmpeg -f rawvideo -s:v 2048x32 -pix_fmt gray -r 25 -i input.vbi -vf drawbox=0:0:2048:4,drawbox=0:31:2048:1 -c:v rawvideo -f rawvideo -pix_fmt gray - | teletext deconvolve
 ```
+If the input file is flac compressed extend the command
+```
+flac -c -d --force-raw-format --sign=unsigned --endian=little input_vbi.flac | ffmpeg -f rawvideo -s:v 2048x32 -pix_fmt gray -r 25 -i pipe: -vf drawbox=0:9:2048:4,drawbox=0:15:2048:5,drawbox=0:25:2048:4 -c:v rawvideo -f rawvideo -pix_fmt gray - | teletext deconvolve
+```
 
 The same can be done with domesday86 captures, but the values differ a bit
 ```
