@@ -6,7 +6,7 @@
 #### Devices related to ld-decode/vhs-decode 
 
 * [CX2388x (cx88)](https://github.com/happycube/cxadc-linux3#readme)
-* [Domesday Duplicator (ddd-tbc/ddd-vbi)](https://github.com/harrypm/DomesdayDuplicator)
+* [Domesday Duplicator (tbc/tbc-vbi)](https://github.com/harrypm/DomesdayDuplicator)
 
 Most of the mentioned cards can only be bought second-hand, as they are 20 years or older. Another drawback is, that they only have a PCI interface, whereas current motherboards have PCI-E only. But there is good news. On Aliexpress the BT8x8 and CX2388x cards can be bought as PCI-E version. They have a PCI to PCI-E bridge on board.
 
