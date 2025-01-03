@@ -32,11 +32,11 @@ Capture a portion of it alone via conventional signals e.g composite/s-video.
 
 Decode "Deconvolve" Teltext Data With 
 
-    teletext deconvolve -c ddd-tbc INPUT.tbc
+    teletext deconvolve -c tbc INPUT.tbc
 
 View Teletext Data With
 
-    teletext vbiview -c ddd-tbc INPUT.tbc
+    teletext vbiview -c tbc INPUT.tbc
 
 
 ## Conventional Method
